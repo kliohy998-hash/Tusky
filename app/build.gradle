@@ -14,15 +14,15 @@ apply from: 'getGitSha.gradle'
 final def gitSha = ext.getGitSha()
 
 // The app name
-final def APP_NAME = "Tusky"
+final def APP_NAME = "Halis"
 // The application id. Must be unique, e.g. based on your domain
-final def APP_ID = "com.keylesspalace.tusky"
+final def APP_ID = "app.halis.android"
 // url of a custom app logo. Recommended size at least 600x600. Keep empty to use the Tusky elephant friend.
 final def CUSTOM_LOGO_URL = ""
 // e.g. mastodon.social. Keep empty to not suggest any instance on the signup screen
 final def CUSTOM_INSTANCE = ""
 // link to your support account. Will be linked on the about page when not empty.
-final def SUPPORT_ACCOUNT_URL = "https://mastodon.social/@Tusky"
+final def SUPPORT_ACCOUNT_URL = ""
 
 android {
     compileSdk 36
@@ -32,8 +32,8 @@ android {
         namespace "com.keylesspalace.tusky"
         minSdk 24
         targetSdk 36
-        versionCode 133
-        versionName "29.0"
+        versionCode 1000
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
@@ -122,7 +122,7 @@ android {
     }
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach {
-            outputFileName = "Tusky_${variant.versionName}_${variant.versionCode}_${gitSha}_" +
+            outputFileName = "Halis_${variant.versionName}_${variant.versionCode}_${gitSha}_" +
                 "${variant.flavorName}_${buildType.name}.apk"
         }
     }

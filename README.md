@@ -1,8 +1,45 @@
-This repository has moved to Codeberg: https://codeberg.org/tusky/Tusky
+# Halis
 
-# Tusky
+Halis é um app Android de rede social baseado no projeto aberto **Tusky**
+(https://github.com/tuskyapp/Tusky), um cliente Android completo para
+servidores compatíveis com Mastodon/ActivityPub: timeline, posts com
+foto/vídeo, curtidas, boosts, comentários/respostas, notificações,
+busca, perfis e rascunhos offline.
 
-<img src="/fastlane/metadata/android/en-US/images/icon.png" width="120" height="120"/>
+Este fork muda apenas a apresentação para Halis:
 
-[<img src="/assets/fdroid_badge.png" alt="Get it on F-Droid" height="80" />](https://f-droid.org/repository/browse/?fdid=com.keylesspalace.tusky)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" alt="Get it on Google Play" height="80" />](https://play.google.com/store/apps/details?id=com.keylesspalace.tusky&utm_source=github&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1)
+- nome visível do app: **Halis** (`APP_NAME` em `app/build.gradle`)
+- applicationId: `app.halis.android`
+- versão: `1.0.0` (versionCode 1000)
+- ícone do launcher: letra **H** branca sobre fundo roxo
+- textos visíveis em inglês e português (pt-BR) trocados de Tusky para Halis,
+  mantendo o crédito "based on Tusky" na tela Sobre
+- link da conta de suporte do Tusky removido
+
+O que **não** mudou: o código-fonte completo do Tusky, o pacote interno
+Kotlin (`com.keylesspalace.tusky`), as funções de rede e a licença.
+A `LICENSE.txt` (GPL-3.0) está preservada sem alterações, assim como os
+avisos de copyright no código.
+
+## Importante: não existe um servidor Halis
+
+A Halis aqui é um **cliente**. Não há servidor Halis, conta Halis pronta
+nem feed próprio da Halis embutido. Para usar de verdade, um adulto
+precisa ajudar a escolher um servidor Mastodon compatível, criar/entrar
+com uma conta nesse servidor **no próprio celular** e fazer login pelo
+app. Posts, curtidas e comentários acontecem nesse servidor escolhido.
+
+## Build
+
+Requer JDK 21 e Android SDK 36:
+
+```bash
+./gradlew assembleBlueDebug
+```
+
+O APK sai em `app/build/outputs/apk/blue/debug/`. O workflow
+`.github/workflows/halis-build.yml` faz o mesmo no GitHub Actions e
+publica o APK como artefato `Halis-APK`.
+
+Base upstream: tuskyapp/Tusky, branch `develop`, commit
+`43ae0bb4556392393a3d759ce42a93f3a003e83a`.
